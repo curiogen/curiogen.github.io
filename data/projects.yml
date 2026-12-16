@@ -42,6 +42,8 @@
     - Network science
     - Random graphs
     - Network geometry
-  website: ""
+  # Article website (Version 0.9, working draft). Merge this change only once both authors
+  # have agreed to public circulation of the draft and the article site is live.
+  website: "https://curiogen.github.io/Beyond-Local-Statistics/"
   github: "https://github.com/curiogen/Signatures-Induced-by-Network-Geometry"
   manuscript: ""
