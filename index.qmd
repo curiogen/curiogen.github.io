@@ -1,0 +1,86 @@
+---
+pagetitle: "CurioGen — Research begins with curiosity"
+description: "CurioGen is an independent initiative for scientific exploration, interdisciplinary research and mentorship."
+page-layout: custom
+body-classes: cg-home
+listing:
+  - id: featured-projects
+    contents: data/projects.yml
+    template: _templates/projects.ejs
+    include:
+      featured: true
+    sort: false
+---
+
+::: {.cg-hero}
+::: {.cg-wrap .cg-hero-grid}
+
+::: {.cg-hero-text}
+# Research begins with [curiosity.]{.cg-hl} {.unnumbered .unlisted}
+
+::: {.cg-lede}
+CurioGen is an independent initiative for scientific exploration, interdisciplinary research and mentorship.
+:::
+
+::: {.cg-buttons}
+[Explore research](projects/index.qmd){.cg-btn .cg-btn-primary}
+[About CurioGen](about.qmd){.cg-btn}
+:::
+:::
+
+::: {.cg-hero-art}
+![](assets/illustrations/phyllotaxis.svg){fig-alt="Illustration: a golden-angle phyllotaxis spiral, the arrangement of seeds in a sunflower head, with one spiral arm highlighted in yellow."}
+
+[Phyllotaxis: the golden-angle spiral of a sunflower head.]{.cg-caption}
+:::
+
+:::
+:::
+
+::: {.cg-band}
+::: {.cg-wrap}
+
+## What we do {.cg-label}
+
+::: {.cg-pillars}
+
+::: {.cg-pillar}
+![](assets/icons/research.svg){.cg-icon fig-alt=""}
+
+### Research
+Exploring scientific and computational questions across disciplines.
+:::
+
+::: {.cg-pillar}
+![](assets/icons/mentorship.svg){.cg-icon fig-alt=""}
+
+### Mentorship
+Helping curious minds develop independent research and critical thinking skills.
+:::
+
+::: {.cg-pillar}
+![](assets/icons/open-knowledge.svg){.cg-icon fig-alt=""}
+
+### Open knowledge
+Sharing ideas, methods and reproducible research.
+:::
+
+:::
+
+:::
+:::
+
+::: {.cg-section}
+::: {.cg-wrap}
+
+::: {.cg-section-head}
+## Featured research {.cg-label}
+
+[All projects](projects/index.qmd){.cg-more}
+:::
+
+::: {#featured-projects}
+:::
+
+:::
+:::

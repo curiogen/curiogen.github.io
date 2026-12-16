@@ -1,0 +1,8 @@
+# Site-wide values, used in pages with {{< var name >}}.
+
+github:
+  org: "https://github.com/curiogen"
+
+# Contact: no public CurioGen address has been confirmed yet. When one is,
+# add it here (e.g. `contact: { email: "..." }`), use it on about.qmd, and add
+# a Contact link to the footer in _quarto.yml.

@@ -1,0 +1,26 @@
+# CurioGen people
+# ---------------------------------------------------------------------------
+# One entry per person, in display order. Rendered by _templates/people.ejs.
+# Publish only what the person has approved. Do not add biographies,
+# institutional affiliations or photographs without explicit consent.
+# Empty or missing fields are not shown.
+#
+#   title        Full name (Quarto listings use "title" as the item name). (required)
+#   credential   Short credential, e.g. "Postdoctoral Researcher".
+#   image        Approved photograph, root-relative, e.g.
+#                "/assets/img/people/<name>.jpg". Until then, initials are shown.
+#   website      Personal website URL.
+#   github       GitHub profile URL.
+#   orcid        ORCID URL.
+# ---------------------------------------------------------------------------
+
+- title: "Arvind Iyer"
+  credential: "Postdoctoral Researcher"
+  website: "https://arvindkiyer.com/"
+  github: "https://github.com/arvindiyer"
+  orcid: "https://orcid.org/0000-0002-8247-700X"
+
+# Public listing approved by Aaryan Singh (confirmed 2026-12-16).
+- title: "Aaryan Singh"
+  credential: "Bachelor's Student"
+  website: "https://theaaryansinghh.github.io/"

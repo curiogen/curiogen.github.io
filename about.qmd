@@ -1,0 +1,42 @@
+---
+title: "About"
+description: "CurioGen is an independent research and mentorship initiative."
+---
+
+CurioGen is an independent research and mentorship initiative founded by Arvind Iyer. It encourages scientific curiosity, interdisciplinary exploration and collaborative learning.
+
+It is not a company, a formal academic laboratory or part of any institution. It is a small, informal space where questions are explored carefully and openly, and where people learning to do research can work alongside a mentor.
+
+## Guiding principles
+
+::: {.cg-principles}
+
+Curiosity
+: Good research starts with a question worth asking.
+
+Research
+: Questions are pursued carefully, with clear reasoning and honest methods.
+
+Mentorship
+: People learning to do research are supported in becoming independent researchers.
+
+Openness
+: Ideas, code and methods are shared so that work can be understood, checked and built upon.
+
+:::
+
+## Research areas
+
+CurioGen is not tied to a single discipline. Its interests include mathematics, computer science, network science, computational geometry, computational biology and other questions that cross disciplinary boundaries.
+
+## How projects are organised
+
+Each research project, paper or software package is developed in its own repository, with its own code, documentation and, where relevant, manuscript and website. This site gives a short summary of each and links to where the work lives. See [Projects](projects/index.qmd).
+
+## Collaboration and mentorship
+
+CurioGen welcomes conversations about curiosity-driven research, whether that is a possible collaboration or an interest in being mentored. There is no formal application process or programme. Mentorship is informal and depends on available time and on a good fit between interests.
+
+## Contact {#contact}
+
+To get in touch, you can find CurioGen on GitHub at [github.com/curiogen]({{< var github.org >}}), or contact Arvind Iyer via [arvindkiyer.com](https://arvindkiyer.com/).

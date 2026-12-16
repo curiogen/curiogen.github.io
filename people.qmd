@@ -1,0 +1,12 @@
+---
+title: "People"
+description: "The people behind CurioGen."
+listing:
+  - id: people-list
+    contents: data/people.yml
+    template: _templates/people.ejs
+    sort: false
+---
+
+::: {#people-list}
+:::

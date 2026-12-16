@@ -1,0 +1,41 @@
+```{=html}
+<div class="cg-project-list list">
+<% for (const item of items) {
+     const links = [
+       ['Website', item.website, 'bi-globe2'],
+       ['GitHub', item.github, 'bi-github'],
+       ['Manuscript', item.manuscript, 'bi-file-earmark-text']
+     ].filter(l => l[1]);
+     const contributors = (item.contributors || []).filter(c => c && c.name);
+     const topics = item.topics || [];
+%>
+  <article <%= metadataAttrs(item) %> class="cg-card<%= item.image ? '' : ' cg-card--no-thumb' %>">
+    <% if (item.image) { %>
+    <div class="cg-card-thumb">
+      <img src="<%= item.image %>" alt="<%= item['image-alt'] || '' %>" loading="lazy">
+      <% if (item['image-illustrative']) { %><span class="cg-card-thumb-label">Illustration</span><% } %>
+    </div>
+    <% } %>
+    <div class="cg-card-body">
+      <h3 class="cg-card-title"><%= item.title %></h3>
+      <% if (item.description) { %><p class="cg-card-desc"><%= item.description %></p><% } %>
+      <% if (contributors.length) { %>
+      <p class="cg-card-people">
+        <% contributors.forEach((c, i) => { %><span class="cg-person-name"><%= c.name %></span><% if (c.role) { %> <span class="cg-role">(<%= c.role %>)</span><% } %><% if (i < contributors.length - 1) { %><span class="cg-sep" aria-hidden="true"> · </span><% } %><% }) %>
+      </p>
+      <% } %>
+      <% if (topics.length) { %>
+      <ul class="cg-tags" aria-label="Research topics">
+        <% for (const t of topics) { %><li><%= t %></li><% } %>
+      </ul>
+      <% } %>
+      <% if (links.length) { %>
+      <ul class="cg-icon-links">
+        <% for (const l of links) { %><li><a href="<%= l[1] %>"><i class="bi <%= l[2] %>" aria-hidden="true"></i><%= l[0] %></a></li><% } %>
+      </ul>
+      <% } %>
+    </div>
+  </article>
+<% } %>
+</div>
+```

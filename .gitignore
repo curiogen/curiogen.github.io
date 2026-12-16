@@ -1,0 +1,20 @@
+# Quarto build output and cache (rendered in CI; never commit)
+/_site/
+/.quarto/
+/_freeze/
+*_files/
+/.luarc.json
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Environments
+.env
+.venv/
+node_modules/
+
+**/*.quarto_ipynb

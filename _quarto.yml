@@ -1,0 +1,73 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+  # Images referenced only from listing data or raw HTML are not discovered
+  # automatically, so copy them explicitly.
+  resources:
+    - "assets/img/"
+    - "assets/icons/"
+    - "assets/illustrations/"
+
+website:
+  title: "CurioGen"
+  description: "An independent initiative for scientific exploration, interdisciplinary research and mentorship."
+  site-url: "https://curiogen.github.io"
+  favicon: assets/brand/curiogen-mark.svg
+  page-navigation: false
+  bread-crumbs: false
+  search: false
+  open-graph: true
+
+  navbar:
+    logo: assets/brand/curiogen-mark.svg
+    logo-alt: "CurioGen logo: a double helix rising into a light bulb"
+    title: "CurioGen"
+    collapse-below: md
+    right:
+      - text: About
+        href: about.qmd
+      - text: Projects
+        href: projects/index.qmd
+      - text: People
+        href: people.qmd
+      - icon: github
+        text: GitHub
+        href: "https://github.com/curiogen"
+
+  page-footer:
+    left: |
+      [![](/assets/brand/curiogen-mark.svg){.cg-footer-mark fig-alt=""} CurioGen](/index.qmd){.cg-footer-brand}
+    center:
+      - text: Home
+        href: index.qmd
+      - text: About
+        href: about.qmd
+      - text: Projects
+        href: projects/index.qmd
+      - text: People
+        href: people.qmd
+      - icon: github
+        text: GitHub
+        href: "https://github.com/curiogen"
+      # Add a Contact link here once a public contact address is confirmed.
+    right: |
+      © 2026 CurioGen
+
+format:
+  html:
+    theme:
+      light: assets/scss/curiogen.scss
+    toc: false
+    anchor-sections: false
+    link-external-icon: false
+    link-external-newwindow: false
+    smooth-scroll: false
+    # No page uses maths yet, so no maths library is loaded. A page that needs
+    # equations sets `html-math-method: mathjax` (or katex) in its front matter.
+    html-math-method: plain
+    fig-cap-location: bottom
+    grid:
+      body-width: 800px
+    lang: en-GB
