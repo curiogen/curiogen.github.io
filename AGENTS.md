@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Guidance for anyone — human or coding agent — maintaining the CurioGen website.
-Read this before making changes. See `README.md` for commands and file layout.
+Read this before making changes. See `docs/DEVELOPMENT.md` for commands and file layout.
 
 ## What this site is
 
