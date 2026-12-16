@@ -1,0 +1,10 @@
+---
+title: "Resources"
+description: "Learning resources for curious researchers."
+---
+
+::: {.cg-soon}
+Coming soon
+:::
+
+This page will collect reading lists, tutorials and tools that we find useful for learning to do research.

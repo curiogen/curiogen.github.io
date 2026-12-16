@@ -1,0 +1,24 @@
+```{=html}
+<div class="cg-people list">
+<% for (const item of items) {
+     const links = [['Website', item.website], ['GitHub', item.github]].filter(l => l[1]);
+%>
+  <article <%= metadataAttrs(item) %> class="cg-person">
+    <% if (item.image) { %>
+    <img class="cg-person-photo" src="<%= item.image %>" alt="<%= item['image-alt'] || item.title %>" loading="lazy">
+    <% } %>
+    <div class="cg-person-body">
+      <% if (item.group) { %><p class="cg-meta"><%= item.group %></p><% } %>
+      <h3 class="cg-person-name"><%= item.title %></h3>
+      <p class="cg-person-role"><%= item.role %></p>
+      <% if (item.bio) { %><p class="cg-person-bio"><%= item.bio %></p><% } %>
+      <% if (links.length) { %>
+      <ul class="cg-links">
+        <% for (const l of links) { %><li><a href="<%= l[1] %>"><%= l[0] %></a></li><% } %>
+      </ul>
+      <% } %>
+    </div>
+  </article>
+<% } %>
+</div>
+```

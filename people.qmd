@@ -1,0 +1,14 @@
+---
+title: "People"
+description: "The people behind CurioGen."
+listing:
+  - id: people-list
+    contents: data/people.yml
+    template: _templates/people.ejs
+    sort: false
+---
+
+CurioGen brings together mentors, mentees and collaborators who share an interest in careful, curiosity-driven research.
+
+::: {#people-list}
+:::

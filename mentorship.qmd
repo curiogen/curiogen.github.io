@@ -1,0 +1,40 @@
+---
+title: "Mentorship"
+description: "How CurioGen approaches research mentorship."
+---
+
+Mentorship at CurioGen is about helping curious people learn to do research on their own terms: to ask good questions, work through them carefully, and share what they find.
+
+## Our approach
+
+::: {.cg-principles}
+
+Curiosity-driven research
+: Projects start from questions the mentee genuinely wants to understand.
+
+Independent scientific thinking
+: The aim is to build judgement — framing problems, choosing methods and evaluating results — rather than to follow instructions.
+
+Mathematical and computational exploration
+: Ideas are tested through reasoning, simulation, code and data.
+
+Reproducible research
+: Work is documented, version-controlled and shared so that others can follow and check it.
+
+Collaborative learning
+: Mentor and mentee learn from each other, through regular discussion and honest feedback.
+
+:::
+
+## Who it is for
+
+Anyone with a genuine interest in research and the willingness to work at it. There are no fixed academic requirements: what matters most is curiosity and commitment.
+
+CurioGen is small and informal. There is no formal application process or recruitment programme at present, and mentorship depends on available time and a good fit between interests.
+
+## Contact {#contact}
+
+If you would like to get in touch about CurioGen or its research, you can reach us by:
+
+- **Email:** [{{< var contact.email >}}]{.cg-placeholder}
+- **GitHub:** [github.com/curiogen]({{< var github.org >}})

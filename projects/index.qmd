@@ -1,0 +1,14 @@
+---
+title: "Projects"
+description: "Research projects developed under the CurioGen umbrella."
+listing:
+  - id: project-list
+    contents: ../data/projects.yml
+    template: ../_templates/projects.ejs
+    sort: false
+---
+
+Each CurioGen project is developed in its own repository, with its own code, documentation and, where relevant, manuscript and website. This page gives a short description of each and links to where the work lives.
+
+::: {#project-list}
+:::

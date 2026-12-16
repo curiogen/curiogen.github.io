@@ -1,0 +1,75 @@
+---
+pagetitle: "CurioGen — Research begins with curiosity"
+description: "An independent initiative for scientific exploration, interdisciplinary research and mentorship."
+body-classes: cg-home
+listing:
+  - id: featured-project
+    contents: data/projects.yml
+    template: _templates/projects.ejs
+    include:
+      featured: true
+    sort: false
+---
+
+::: {.cg-hero}
+
+# Research begins with curiosity. {.cg-hero-title .unnumbered .unlisted}
+
+[An independent initiative for scientific exploration, interdisciplinary research and mentorship.]{.cg-lede}
+
+::: {.cg-cta}
+[Explore research projects](projects/index.qmd)
+[Learn about mentorship](mentorship.qmd)
+:::
+
+:::
+
+::: {.cg-section}
+
+## What we do
+
+::: {.grid .cg-pillars}
+
+::: {.g-col-12 .g-col-md-4}
+### Research
+Exploring computational and scientific questions.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Mentorship
+Helping curious minds become independent researchers.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### Open knowledge
+Sharing ideas, methods and reproducible research.
+:::
+
+:::
+
+:::
+
+::: {.cg-section}
+
+## Featured research project
+
+Aaryan Singh is exploring questions in network geometry, mentored by Arvind Iyer. The project title and description below are provisional.
+
+::: {#featured-project}
+:::
+
+[All projects](projects/index.qmd){.cg-more}
+
+:::
+
+::: {.cg-section}
+
+## What's next
+
+CurioGen is at an early stage. Over time, we plan to add:
+
+- **Research notes** — short write-ups of ideas, methods and work in progress.
+- **Learning resources** — reading lists, tutorials and tools we find useful.
+- **New research projects** — each developed openly in its own repository.
+
+:::

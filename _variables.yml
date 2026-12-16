@@ -1,0 +1,9 @@
+# Site-wide values, used in pages with {{< var name >}}.
+# Replace placeholders here; every page that uses them updates on the next render.
+
+contact:
+  # PLACEHOLDER: no public contact address has been confirmed yet.
+  email: "Contact email to be confirmed"
+
+github:
+  org: "https://github.com/curiogen"

@@ -1,0 +1,29 @@
+# CurioGen people
+# ---------------------------------------------------------------------------
+# One entry per person, in display order. Only publish what the person has
+# approved. Do not add biographies, affiliations or photographs without
+# their explicit consent.
+#
+# Fields:
+#   title       Full name (Quarto listings use "title" as the item name).
+#   role        Role within CurioGen.
+#   group       "Founder", "Mentees", "Collaborators", ... (shown as a label).
+#   bio         Optional short biography, approved by the person.
+#   image       Optional photograph, e.g. "/assets/img/people/name.jpg",
+#               with image-alt.
+#   website / github
+#               Optional external URLs. Empty links are not shown.
+# ---------------------------------------------------------------------------
+
+- title: "Arvind Iyer"
+  role: "Founder and research mentor"
+  group: "Founder"
+  website: "https://arvindkiyer.com/"
+  github: "https://github.com/arvindiyer"
+
+# PENDING APPROVAL: confirm with Aaryan Singh before publishing.
+- title: "Aaryan Singh"
+  role: "Research mentee"
+  group: "Mentees"
+  website: ""
+  github: ""

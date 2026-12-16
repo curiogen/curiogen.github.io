@@ -1,0 +1,44 @@
+# CurioGen project registry
+# ---------------------------------------------------------------------------
+# One entry per project. Each project lives in its OWN repository; this file
+# only describes it and links out. Never copy project code, data or
+# manuscripts into this website repository.
+#
+# Fields (all optional except title and description):
+#   title            Project title.
+#   provisional      true while the title/description are not yet final.
+#   status           Short status label, e.g. "Exploratory · in progress".
+#   featured         true to show the project on the home page.
+#   description      One or two plain sentences. No unverified claims.
+#   areas            List of research areas.
+#   contributors     List of {name, role}.
+#   image            Optional thumbnail, e.g. "/assets/img/projects/name.png"
+#                    (root-relative path; file stored in assets/img/projects/).
+#   image-alt        Alt text for the thumbnail (required if image is set).
+#   website / github / manuscript
+#                    External URLs. Leave empty until they exist; empty
+#                    links are not shown.
+# ---------------------------------------------------------------------------
+
+- title: "Network geometry and hyperbolic random graphs"
+  provisional: true
+  status: "Exploratory · in progress"
+  featured: true
+  description: >-
+    Exploratory research on network geometry, hyperbolic random graphs and
+    ensemble-level structural properties.
+  areas:
+    - Network science
+    - Random graphs
+    - Network geometry
+  contributors:
+    # PENDING APPROVAL: confirm Aaryan Singh's name and role before publishing.
+    - name: Aaryan Singh
+      role: Researcher
+    - name: Arvind Iyer
+      role: Research mentor
+  image: ""
+  image-alt: ""
+  website: ""      # PLACEHOLDER: project website, when available
+  github: ""       # PLACEHOLDER: project repository, when available
+  manuscript: ""   # PLACEHOLDER: manuscript or preprint, when available

@@ -1,0 +1,49 @@
+```{=html}
+<div class="cg-projects list">
+<% for (const item of items) {
+     const links = [
+       ['Project website', item.website],
+       ['GitHub repository', item.github],
+       ['Manuscript', item.manuscript]
+     ].filter(l => l[1]);
+     const contributors = item.contributors || [];
+     const areas = item.areas || [];
+%>
+  <article <%= metadataAttrs(item) %> class="cg-project">
+    <div class="cg-project-body">
+      <% if (item.status) { %><p class="cg-meta"><%= item.status %></p><% } %>
+      <h3 class="cg-project-title"><%= item.title %></h3>
+      <% if (item.provisional) { %><p class="cg-note">Provisional title and description</p><% } %>
+      <p class="cg-project-desc"><%= item.description %></p>
+
+      <% if (contributors.length) { %>
+      <dl class="cg-contributors">
+        <% for (const c of contributors) { %>
+        <div><dt><%= c.role %></dt><dd><%= c.name %></dd></div>
+        <% } %>
+      </dl>
+      <% } %>
+
+      <% if (areas.length) { %>
+      <ul class="cg-areas" aria-label="Research areas">
+        <% for (const a of areas) { %><li><%= a %></li><% } %>
+      </ul>
+      <% } %>
+
+      <% if (links.length) { %>
+      <ul class="cg-links">
+        <% for (const l of links) { %><li><a href="<%= l[1] %>"><%= l[0] %></a></li><% } %>
+      </ul>
+      <% } else { %>
+      <p class="cg-note">Project links will be added when available.</p>
+      <% } %>
+    </div>
+    <% if (item.image) { %>
+    <div class="cg-project-thumb">
+      <img src="<%= item.image %>" alt="<%= item['image-alt'] || '' %>" loading="lazy">
+    </div>
+    <% } %>
+  </article>
+<% } %>
+</div>
+```

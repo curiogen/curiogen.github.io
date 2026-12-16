@@ -1,0 +1,453 @@
+/*
+ * CurioGen theme
+ * Layered on Quarto's default Bootstrap theme. Keep this file small:
+ * change variables first, add rules only when a variable cannot do the job.
+ */
+
+/*-- scss:defaults --*/
+
+// Palette ---------------------------------------------------------------
+// Brand colours come from the CurioGen logo (assets/brand/).
+// The logo's own teal (#00b796) and yellow (#ffd33c) are too light for
+// text on white, so text and links use a deeper teal (5.3:1 contrast).
+// Yellow is used only for small decorative rules, never for text.
+$cg-ink:          #212121;  // body text   (16.1:1 on white)
+$cg-muted:        #5c6166;  // secondary   (6.3:1 on white)
+$cg-teal:         #007a65;  // links/accent (5.3:1 on white)
+$cg-teal-dark:    #005c4c;  // link hover
+$cg-teal-brand:   #00b796;  // logo teal, decorative only
+$cg-yellow:       #ffd33c;  // logo yellow, decorative only
+$cg-rule:         #e7e5e0;  // hairlines
+$cg-paper:        #ffffff;
+
+$body-bg:    $cg-paper;
+$body-color: $cg-ink;
+$primary:    $cg-teal;
+$link-color: $cg-teal;
+$link-hover-color: $cg-teal-dark;
+$text-muted: $cg-muted;
+$border-color: $cg-rule;
+
+// Typography --------------------------------------------------------------
+// System font stacks only: no web-font downloads.
+$cg-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+$cg-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+$font-family-sans-serif: $cg-sans;
+$headings-font-family:   $cg-serif;
+$headings-font-weight:   600;
+$headings-color:         $cg-ink;
+$font-size-root:         17px;
+$line-height-base:       1.65;
+
+// Navbar and footer ---------------------------------------------------------
+$navbar-bg: $cg-paper;
+$navbar-fg: $cg-ink;
+$navbar-hl: $cg-teal;
+$footer-bg: $cg-paper;
+$footer-fg: $cg-muted;
+
+
+/*-- scss:rules --*/
+
+// Base ------------------------------------------------------------------
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba($cg-teal, 0.35);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+
+  &:hover, &:focus-visible {
+    text-decoration-color: currentColor;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid $cg-teal;
+  outline-offset: 2px;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.01em;
+}
+
+// Quarto adds a border under h2; the editorial style uses a short rule instead.
+h2 {
+  border-bottom: none;
+  padding-bottom: 0;
+  margin-top: 3rem;
+  font-size: 1.55rem;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 2.25rem;
+    height: 3px;
+    margin-bottom: 0.9rem;
+    background: $cg-yellow;
+  }
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-top: 1.5rem;
+}
+
+// Page titles
+#title-block-header {
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+
+  .title {
+    font-size: clamp(2rem, 4.5vw, 2.6rem);
+    letter-spacing: -0.02em;
+  }
+
+  .description {
+    display: none; // descriptions are for metadata; pages state their own intro
+  }
+}
+
+// Navbar ----------------------------------------------------------------
+.navbar {
+  border-bottom: 1px solid $cg-rule;
+  box-shadow: none;
+  padding-top: 0.55rem;
+  padding-bottom: 0.55rem;
+
+  .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .navbar-logo {
+    max-height: 34px;
+    width: auto;
+  }
+
+  .navbar-title {
+    font-family: $cg-serif;
+    font-weight: 600;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-link {
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: color 0.15s ease;
+
+    &.active {
+      color: $cg-teal;
+    }
+  }
+
+  .navbar-brand, .navbar-brand:hover {
+    text-decoration: none;
+  }
+}
+
+// Footer ----------------------------------------------------------------
+.nav-footer {
+  border-top: 1px solid $cg-rule;
+  font-size: 0.85rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  min-height: auto;
+
+  a, .nav-link {
+    color: $cg-muted;
+    text-decoration: none;
+
+    &:hover, &:focus-visible {
+      color: $cg-teal;
+    }
+  }
+
+  .footer-items {
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 0.25rem;
+  }
+
+  // On small screens, show the page links first and keep the rows compact.
+  @media (max-width: 767.98px) {
+    .nav-footer-center {
+      order: -1;
+      margin: 0 0 0.5rem;
+    }
+    .nav-footer-left, .nav-footer-right {
+      margin: 0.15rem 0;
+    }
+  }
+}
+
+// Home: hero ------------------------------------------------------------
+.cg-home #title-block-header {
+  display: none;
+}
+
+.cg-hero {
+  padding: clamp(2.5rem, 9vw, 6rem) 0 clamp(2rem, 6vw, 3.5rem);
+  border-bottom: 1px solid $cg-rule;
+
+  h1.cg-hero-title {
+    font-size: clamp(2.4rem, 7vw, 4.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin: 0 0 1.25rem;
+    max-width: 13ch;
+  }
+
+  .cg-lede {
+    display: block;
+    font-size: clamp(1.1rem, 2.4vw, 1.3rem);
+    line-height: 1.5;
+    color: $cg-muted;
+    max-width: 34rem;
+    margin-bottom: 2rem;
+  }
+}
+
+.cg-cta p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin: 0;
+
+  a {
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 2px solid $cg-yellow;
+    padding-bottom: 0.1rem;
+    transition: border-color 0.15s ease, color 0.15s ease;
+
+    &::after {
+      content: " →";
+    }
+
+    &:hover, &:focus-visible {
+      color: $cg-teal-dark;
+      border-bottom-color: $cg-teal;
+    }
+  }
+}
+
+// Home: sections ----------------------------------------------------------
+.cg-section {
+  padding-bottom: 0.5rem;
+
+  > h2:first-child { margin-top: 3.25rem; }
+}
+
+.cg-pillars {
+  margin-top: 1.25rem;
+  row-gap: 1.25rem;
+
+  h3 {
+    margin-top: 0;
+    font-size: 1.15rem;
+  }
+
+  p {
+    color: $cg-muted;
+    margin-bottom: 0;
+  }
+}
+
+.cg-more {
+  font-size: 0.95rem;
+
+  &::after { content: " →"; }
+}
+
+// Definition-list principles (About, Mentorship) ------------------------
+.cg-principles dl {
+  margin: 1.25rem 0 0;
+
+  dt {
+    font-family: $cg-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding-top: 1rem;
+    border-top: 1px solid $cg-rule;
+  }
+
+  dd {
+    color: $cg-muted;
+    margin: 0.25rem 0 1rem;
+
+    p { margin: 0; }
+  }
+}
+
+.cg-wordmark {
+  display: block;
+  width: min(300px, 75%);
+  height: auto;
+  margin: 0 0 2rem;
+}
+
+// Shared small elements --------------------------------------------------
+.cg-meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $cg-muted;
+  margin-bottom: 0.4rem;
+}
+
+.cg-note {
+  font-size: 0.875rem;
+  font-style: italic;
+  color: $cg-muted;
+}
+
+.cg-placeholder {
+  font-style: italic;
+  color: $cg-muted;
+}
+
+.cg-links {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  font-size: 0.95rem;
+
+  a::after { content: " ↗"; font-size: 0.85em; }
+}
+
+.cg-soon {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $cg-ink;
+  border-bottom: 2px solid $cg-yellow;
+  padding-bottom: 0.15rem;
+  margin-bottom: 1.25rem;
+
+  p { margin: 0; }
+}
+
+// Projects -------------------------------------------------------------
+.cg-projects {
+  margin-top: 1.5rem;
+}
+
+.cg-project {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid $cg-rule;
+
+  &:last-child { border-bottom: 1px solid $cg-rule; }
+
+  @media (min-width: 768px) {
+    &:has(.cg-project-thumb) {
+      grid-template-columns: 1fr 200px;
+    }
+  }
+}
+
+.cg-project-title {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 0 0 0.35rem;
+}
+
+.cg-project-desc {
+  margin: 0.75rem 0 1rem;
+}
+
+.cg-contributors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin: 0 0 0.75rem;
+
+  dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: $cg-muted;
+  }
+
+  dd { margin: 0; }
+}
+
+.cg-areas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 0.9rem;
+  color: $cg-muted;
+
+  li {
+    display: inline;
+
+    &:not(:last-child)::after { content: " · "; }
+  }
+}
+
+.cg-project-thumb img {
+  width: 100%;
+  height: auto;
+  border: 1px solid $cg-rule;
+}
+
+// People ---------------------------------------------------------------
+.cg-people {
+  margin-top: 1.5rem;
+}
+
+.cg-person {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  padding: 1.5rem 0;
+  border-top: 1px solid $cg-rule;
+
+  &:last-child { border-bottom: 1px solid $cg-rule; }
+}
+
+.cg-person-photo {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.cg-person-name {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.cg-person-role {
+  margin: 0.15rem 0 0;
+  color: $cg-muted;
+}
+
+.cg-person-bio {
+  margin: 0.75rem 0 0;
+}
+
+// Motion ---------------------------------------------------------------
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

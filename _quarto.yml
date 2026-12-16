@@ -1,0 +1,74 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "!README.md"
+    - "!AGENTS.md"
+  # Images referenced only from listing data (project thumbnails, people
+  # photos) are not discovered automatically, so copy them explicitly.
+  resources:
+    - "assets/img/"
+
+website:
+  title: "CurioGen"
+  description: "An independent initiative for scientific exploration, interdisciplinary research and mentorship."
+  site-url: "https://curiogen.github.io"
+  favicon: assets/brand/curiogen-mark.svg
+  page-navigation: false
+  bread-crumbs: false
+  search: false
+  open-graph: true
+
+  navbar:
+    logo: assets/brand/curiogen-mark.svg
+    logo-alt: "CurioGen mark: a double helix rising into a light bulb"
+    title: "CurioGen"
+    collapse-below: md
+    right:
+      - text: About
+        href: about.qmd
+      - text: Projects
+        href: projects/index.qmd
+      - text: People
+        href: people.qmd
+      - text: Mentorship
+        href: mentorship.qmd
+      - icon: github
+        href: "https://github.com/curiogen"
+        aria-label: "CurioGen on GitHub"
+
+  page-footer:
+    left: |
+      © 2026 CurioGen · Research begins with curiosity.
+    center:
+      - text: About
+        href: about.qmd
+      - text: Projects
+        href: projects/index.qmd
+      - text: Mentorship
+        href: mentorship.qmd
+      - text: Research Notes
+        href: notes/index.qmd
+      - text: Resources
+        href: resources.qmd
+    right:
+      - text: Contact
+        href: mentorship.qmd#contact
+      - icon: github
+        href: "https://github.com/curiogen"
+        aria-label: "CurioGen on GitHub"
+
+format:
+  html:
+    theme:
+      light: assets/scss/curiogen.scss
+    toc: false
+    anchor-sections: false
+    link-external-icon: false
+    link-external-newwindow: false
+    smooth-scroll: false
+    html-math-method: plain   # no maths on the site: avoids loading MathJax from a CDN
+    grid:
+      body-width: 760px
+    lang: en-GB

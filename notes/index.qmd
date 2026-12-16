@@ -1,0 +1,10 @@
+---
+title: "Research Notes"
+description: "Short write-ups of ideas, methods and work in progress."
+---
+
+::: {.cg-soon}
+Coming soon
+:::
+
+Research notes will be short, informal write-ups of ideas, methods and work in progress from CurioGen projects.
