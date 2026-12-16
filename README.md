@@ -2,47 +2,49 @@
 
 Source for the CurioGen website: <https://curiogen.github.io> (not yet published).
 
-CurioGen is an independent research and mentorship initiative founded by Arvind Iyer.
+CurioGen is an independent research and mentorship initiative.
 *Research begins with curiosity.*
 
-The site is a small [Quarto](https://quarto.org) website: Markdown pages, two YAML data
-files, two listing templates and one SCSS theme. There is no custom JavaScript and no
-external fonts or CDNs.
+The site is a deliberately small [Quarto](https://quarto.org) website with four pages —
+**Home, About, Projects, People** — built from Markdown pages, two YAML data files, two
+listing templates and one SCSS theme. There is no custom JavaScript and nothing is loaded
+from third-party servers (no web fonts, no CDNs).
 
 ## Architecture
 
-CurioGen is an **umbrella initiative**. Every research project, paper or software
+CurioGen is an **umbrella initiative**. Every research project, paper or research software
 package lives in **its own GitHub repository**, with its own code, data documentation,
-notebooks, manuscript, figures, releases and (optionally) its own Quarto website.
+notebooks, manuscript, figures, releases and (optionally) its own website.
 
-This repository is only the central portfolio and discovery site. It describes projects
-briefly and links out to them. **Do not add project code, data, notebooks or manuscript
-sources here.**
+This repository is only the central portfolio: it summarises projects and links out to
+them. **Do not add project code, data, notebooks, figures or manuscript sources here.**
 
 ```
 curiogen.github.io/
-├── _quarto.yml              Site configuration: navbar, footer, theme
-├── _variables.yml           Shared values (contact email, GitHub org) used via {{< var >}}
-├── index.qmd                Home
-├── about.qmd                About
-├── projects/index.qmd       Projects (listing of data/projects.yml)
-├── people.qmd               People (listing of data/people.yml)
-├── mentorship.qmd           Mentorship, including the #contact section
-├── notes/index.qmd          Research Notes (coming soon)
-├── resources.qmd            Resources (coming soon)
-├── 404.qmd                  Not-found page
+├── _quarto.yml                 Site configuration: navbar, footer, theme, resources
+├── _variables.yml              Shared values used via {{< var ... >}} (GitHub org URL)
+├── index.qmd                   Home: hero, what we do, featured research
+├── about.qmd                   About: principles, research areas, collaboration, contact
+├── projects/index.qmd          Projects: listing of data/projects.yml
+├── people.qmd                  People: listing of data/people.yml
+├── 404.qmd                     Not-found page
 ├── data/
-│   ├── projects.yml         One entry per project — edit this to add projects
-│   └── people.yml           One entry per person
+│   ├── projects.yml            One entry per project  ← edit to add projects
+│   └── people.yml              One entry per person   ← edit to add people
 ├── _templates/
-│   ├── projects.ejs         Listing template for projects (home + projects page)
-│   └── people.ejs           Listing template for people
+│   ├── projects.ejs            Project card (home page and Projects page)
+│   └── people.ejs              People list
 ├── assets/
-│   ├── brand/               Logo mark and wordmark (SVG)
-│   └── scss/curiogen.scss   Theme: colours, typography, layout rules
+│   ├── brand/                  Logo mark and wordmark (SVG)
+│   ├── icons/                  "What we do" icons (SVG)
+│   ├── illustrations/          Home page hero artwork (generated)
+│   ├── img/projects/           Project thumbnails
+│   └── scss/curiogen.scss      Theme: colours, typography, layout
+├── scripts/
+│   └── generate_illustrations.py   Regenerates the illustrative SVG artwork
 ├── .github/workflows/
-│   └── publish.yml          GitHub Pages deployment (on push to main)
-├── AGENTS.md                Guidelines for maintainers and coding agents
+│   └── publish.yml             GitHub Pages deployment (on push to main)
+├── AGENTS.md                   Design and maintenance guidelines
 └── README.md
 ```
 
@@ -51,22 +53,15 @@ Rendered output goes to `_site/` and the Quarto cache to `.quarto/`; both are gi
 ## Requirements
 
 - Quarto 1.10.18 or later (`quarto --version`)
-
-No R, Python or Node packages are required.
+- Python 3 only if you want to regenerate the illustrations (standard library only)
 
 ## Local preview
 
 ```bash
-quarto preview
-```
-
-This renders the site, serves it at a local URL (printed in the terminal, e.g.
-<http://localhost:4321>) and reloads the browser when files change. To pick the port and
-skip opening a browser:
-
-```bash
 quarto preview --port 4321 --no-browser
 ```
+
+Then open <http://localhost:4321>. The preview re-renders when files change.
 
 ## Rendering
 
@@ -74,8 +69,7 @@ quarto preview --port 4321 --no-browser
 quarto render
 ```
 
-The full site is written to `_site/`. Open `_site/index.html` or serve the folder with any
-static file server.
+The full site is written to `_site/`.
 
 ## Adding a project
 
@@ -84,36 +78,52 @@ static file server.
 
    ```yaml
    - title: "Project title"
-     provisional: false            # true while the wording is not final
-     status: "Exploratory · in progress"
-     featured: false               # true to show it on the home page
+     featured: false                 # true to show it on the home page
      description: >-
        One or two plain sentences describing the question being explored.
-     areas: [Network science, Geometry]
+     image: "/assets/img/projects/project-name.png"   # optional thumbnail
+     image-alt: "What the thumbnail shows"
+     image-illustrative: false       # true if artwork rather than a project figure
      contributors:
        - name: Full Name
-         role: Researcher
-     image: "/assets/img/projects/project-name.png"   # optional
-     image-alt: "Short description of the thumbnail"
-     website: "https://..."        # optional
+       - name: Mentor Name
+         role: mentor                # optional
+     topics: [Network science, Geometry]
+     website: "https://..."          # optional
      github: "https://github.com/curiogen/..."         # optional
-     manuscript: "https://..."     # optional (preprint or paper)
+     manuscript: "https://..."       # optional (preprint or paper)
    ```
 
-3. If you use a thumbnail, save it in `assets/img/projects/` (create the folder if needed).
-   Keep it small (≈ 600 px wide, optimised PNG/JPG/SVG).
+3. Put any thumbnail in `assets/img/projects/` — ideally a real figure from the project,
+   square, around 400 × 400 px (SVG, or optimised PNG/JPG).
 4. Run `quarto preview` and check the Projects page (and the home page if `featured: true`).
 
-Empty links are hidden automatically. Entries appear in file order.
+Empty or missing fields — including links — are not shown. Entries appear in file order.
 
 ## Adding a person
 
-Add an entry to `data/people.yml` with `title` (name), `role` and `group`. Add a short
-`bio`, `image` or links only with the person's approval.
+Add an entry to `data/people.yml` with `title` (name) and, optionally, `credential`,
+`website`, `github` and `orcid`. Initials are shown until an approved photograph is added
+via `image`. Publish only details the person has approved.
 
-## Contact details and other shared values
+## Adding technical content later
 
-Edit `_variables.yml`. The contact email is currently a placeholder.
+Pages can already contain figures (with numbered captions and cross-references), code,
+tables and equations. No maths library is loaded by default; a page that uses equations
+adds `html-math-method: mathjax` to its front matter.
+
+## Illustrations
+
+The hero artwork (a golden-angle phyllotaxis spiral) and the current project thumbnail
+(a hyperbolic random graph) are generated, deterministic SVGs:
+
+```bash
+python3 scripts/generate_illustrations.py
+```
+
+They are illustrations of mathematical models, not research results. The project
+thumbnail is labelled "Illustration" on the site (`image-illustrative: true`) and should be
+replaced by a figure from the project when one is available.
 
 ## Deployment (not yet active)
 
@@ -127,5 +137,4 @@ To go live, after review:
    **GitHub Actions**.
 3. Push to `main` (or run the workflow from the **Actions** tab).
 
-Until step 2 is done, the workflow fails at "Configure Pages" and nothing is published.
-`_site/` is never committed; GitHub Actions builds it.
+Until step 2 is done, the workflow stops at "Configure Pages" and nothing is published.

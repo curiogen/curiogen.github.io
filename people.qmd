@@ -8,7 +8,5 @@ listing:
     sort: false
 ---
 
-CurioGen brings together mentors, mentees and collaborators who share an interest in careful, curiosity-driven research.
-
 ::: {#people-list}
 :::

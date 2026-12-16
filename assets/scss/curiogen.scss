@@ -1,51 +1,54 @@
 /*
- * CurioGen theme
- * Layered on Quarto's default Bootstrap theme. Keep this file small:
- * change variables first, add rules only when a variable cannot do the job.
+ * CurioGen theme — editorial design (v0.1, "Design A")
+ * Layered on Quarto's default Bootstrap theme. Change variables first; add
+ * rules only when a variable cannot do the job.
  */
 
 /*-- scss:defaults --*/
 
 // Palette ---------------------------------------------------------------
-// Brand colours come from the CurioGen logo (assets/brand/).
-// The logo's own teal (#00b796) and yellow (#ffd33c) are too light for
-// text on white, so text and links use a deeper teal (5.3:1 contrast).
-// Yellow is used only for small decorative rules, never for text.
-$cg-ink:          #212121;  // body text   (16.1:1 on white)
-$cg-muted:        #5c6166;  // secondary   (6.3:1 on white)
-$cg-teal:         #007a65;  // links/accent (5.3:1 on white)
-$cg-teal-dark:    #005c4c;  // link hover
-$cg-teal-brand:   #00b796;  // logo teal, decorative only
-$cg-yellow:       #ffd33c;  // logo yellow, decorative only
-$cg-rule:         #e7e5e0;  // hairlines
-$cg-paper:        #ffffff;
+// Brand colours come from the CurioGen logo (assets/brand/). The logo teal
+// (#00b796) and yellow (#ffd33c) fail contrast as text on light backgrounds,
+// so text and links use a deeper teal; yellow is decorative only.
+$cg-paper:      #fbfaf6;  // page background (warm off-white)
+$cg-paper-2:    #f3f1ea;  // subtle contrasting band
+$cg-card:       #ffffff;  // card surface
+$cg-ink:        #18211f;  // text            (16.0:1 on paper)
+$cg-muted:      #56605d;  // secondary text  (6.4:1 on paper)
+$cg-rule:       #e2ded3;  // hairlines and borders
+$cg-teal:       #007a65;  // links, buttons  (5.1:1 on paper)
+$cg-teal-deep:  #0d3d35;  // hover / pressed
+$cg-teal-brand: #00b796;  // decorative only
+$cg-yellow:     #ffd33c;  // decorative only (highlight, rules)
+$cg-footer:     #18211f;
+$cg-footer-fg:  #b9c3c0;  // (9.6:1 on footer)
 
-$body-bg:    $cg-paper;
-$body-color: $cg-ink;
-$primary:    $cg-teal;
-$link-color: $cg-teal;
-$link-hover-color: $cg-teal-dark;
-$text-muted: $cg-muted;
-$border-color: $cg-rule;
+$body-bg:          $cg-paper;
+$body-color:       $cg-ink;
+$primary:          $cg-teal;
+$link-color:       $cg-teal;
+$link-hover-color: $cg-teal-deep;
+$text-muted:       $cg-muted;
+$border-color:     $cg-rule;
 
 // Typography --------------------------------------------------------------
 // System font stacks only: no web-font downloads.
 $cg-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
-$cg-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$cg-sans:  -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
 $font-family-sans-serif: $cg-sans;
 $headings-font-family:   $cg-serif;
 $headings-font-weight:   600;
 $headings-color:         $cg-ink;
 $font-size-root:         17px;
-$line-height-base:       1.65;
+$line-height-base:       1.6;
 
 // Navbar and footer ---------------------------------------------------------
 $navbar-bg: $cg-paper;
 $navbar-fg: $cg-ink;
 $navbar-hl: $cg-teal;
-$footer-bg: $cg-paper;
-$footer-fg: $cg-muted;
+$footer-bg: $cg-footer;
+$footer-fg: $cg-footer-fg;
 
 
 /*-- scss:rules --*/
@@ -60,12 +63,10 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  text-decoration-color: rgba($cg-teal, 0.35);
-  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  text-decoration-color: rgba($cg-teal, 0.4);
+  transition: color 0.15s ease, text-decoration-color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 
-  &:hover, &:focus-visible {
-    text-decoration-color: currentColor;
-  }
+  &:hover, &:focus-visible { text-decoration-color: currentColor; }
 }
 
 :focus-visible {
@@ -73,381 +74,496 @@ a {
   outline-offset: 2px;
 }
 
-h1, h2, h3, h4 {
-  letter-spacing: -0.01em;
-}
+h1, h2, h3, h4 { letter-spacing: -0.015em; }
 
-// Quarto adds a border under h2; the editorial style uses a short rule instead.
+// Quarto puts a border under h2; the editorial style does not use it.
 h2 {
   border-bottom: none;
   padding-bottom: 0;
-  margin-top: 3rem;
-  font-size: 1.55rem;
-
-  &::before {
-    content: "";
-    display: block;
-    width: 2.25rem;
-    height: 3px;
-    margin-bottom: 0.9rem;
-    background: $cg-yellow;
-  }
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
 }
 
-h3 {
-  font-size: 1.2rem;
-  margin-top: 1.5rem;
+h3 { font-size: 1.2rem; }
+
+// Section label (small uppercase kicker used as a section heading).
+// Target the h2 only: Quarto also copies the class onto the wrapping <section>.
+h2.cg-label {
+  font-family: $cg-sans;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $cg-teal;
+  margin: 0;
 }
 
-// Page titles
-#title-block-header {
-  margin-top: 1.5rem;
-  margin-bottom: 2rem;
+// Shared wrapper for full-width (custom layout) pages. The navbar and footer
+// use the same measure so everything lines up.
+$cg-measure: 1160px;
+$cg-gutter: clamp(20px, 4vw, 48px);
 
-  .title {
-    font-size: clamp(2rem, 4.5vw, 2.6rem);
-    letter-spacing: -0.02em;
-  }
-
-  .description {
-    display: none; // descriptions are for metadata; pages state their own intro
-  }
+.cg-wrap {
+  max-width: $cg-measure;
+  margin: 0 auto;
+  padding: 0 $cg-gutter;
 }
 
 // Navbar ----------------------------------------------------------------
+// Quarto pads the nav by 1em; the container below supplies the gutter instead.
+#quarto-header > nav.navbar { padding-left: 0; padding-right: 0; }
+
 .navbar {
   border-bottom: 1px solid $cg-rule;
   box-shadow: none;
-  padding-top: 0.55rem;
-  padding-bottom: 0.55rem;
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
 
-  .navbar-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+  .navbar-container {
+    max-width: $cg-measure;
+    margin: 0 auto;
+    padding-left: $cg-gutter;
+    padding-right: $cg-gutter;
   }
 
-  .navbar-logo {
-    max-height: 34px;
-    width: auto;
-  }
+  .navbar-brand { display: inline-flex; align-items: center; text-decoration: none; }
+  .navbar-logo  { max-height: 32px; width: auto; }
 
   .navbar-title {
     font-family: $cg-serif;
     font-weight: 600;
-    font-size: 1.3rem;
+    font-size: 1.25rem;
     letter-spacing: -0.01em;
   }
 
   .nav-link {
     font-size: 0.95rem;
     text-decoration: none;
-    transition: color 0.15s ease;
-
-    &.active {
-      color: $cg-teal;
-    }
+    &.active { color: $cg-teal; }
   }
 
-  .navbar-brand, .navbar-brand:hover {
-    text-decoration: none;
+  .navbar-toggler {
+    border: 1px solid $cg-rule;
+    padding: 0.3rem 0.5rem;
+    &:focus { box-shadow: none; }
+  }
+
+  // Mobile: brand left, menu button right, menu as a simple list
+  @media (max-width: 767.98px) {
+    .navbar-container { flex-wrap: wrap; }
+    .navbar-brand-container { order: 1; margin-right: auto; }
+    .navbar-toggler { order: 2; margin-left: auto; }
+    .navbar-collapse { order: 3; flex-basis: 100%; }
+    .navbar-nav { padding: 0.5rem 0 0.25rem; }
+    .navbar-nav .nav-link { padding: 0.55rem 0; border-top: 1px solid $cg-rule; }
   }
 }
 
-// Footer ----------------------------------------------------------------
-.nav-footer {
-  border-top: 1px solid $cg-rule;
-  font-size: 0.85rem;
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
+// Footer: compact, dark ----------------------------------------------------
+// (`footer.footer` prefix needed to outrank Quarto's own footer padding rule)
+footer.footer .nav-footer {
+  border-top: none;
   min-height: auto;
+  padding: 1.1rem max(#{$cg-gutter}, calc((100% - #{$cg-measure}) / 2 + 48px));
+  font-size: 0.85rem;
+  align-items: center;
 
   a, .nav-link {
-    color: $cg-muted;
+    color: $cg-footer-fg;
     text-decoration: none;
-
-    &:hover, &:focus-visible {
-      color: $cg-teal;
-    }
+    &:hover, &:focus-visible { color: $cg-yellow; }
   }
 
-  .footer-items {
-    flex-wrap: wrap;
-    justify-content: center;
-    column-gap: 0.25rem;
+  .nav-footer-center { min-height: 0; }
+  .footer-items { flex-wrap: wrap; justify-content: center; column-gap: 0.25rem; }
+
+  .cg-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: $cg-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    color: #fff;
+    &:hover { color: #fff; }
   }
 
-  // On small screens, show the page links first and keep the rows compact.
+  .cg-footer-mark { height: 24px; width: auto; }
+  .nav-footer-left p, .nav-footer-right p { margin: 0; }
+
   @media (max-width: 767.98px) {
-    .nav-footer-center {
-      order: -1;
-      margin: 0 0 0.5rem;
-    }
-    .nav-footer-left, .nav-footer-right {
-      margin: 0.15rem 0;
-    }
+    .nav-footer-center { order: 0; margin: 0.5rem 0; }
+    .nav-footer-left, .nav-footer-right { margin: 0.15rem 0; }
   }
 }
+
+// Inner pages: title block --------------------------------------------------
+#title-block-header {
+  margin-top: 2.25rem;
+  margin-bottom: 1.5rem;
+
+  .title {
+    font-size: clamp(1.9rem, 4vw, 2.4rem);
+    letter-spacing: -0.02em;
+    &::after {
+      content: "";
+      display: block;
+      width: 2.25rem;
+      height: 3px;
+      margin-top: 0.85rem;
+      background: $cg-yellow;
+    }
+  }
+
+  .description { display: none; } // used for metadata only
+}
+
+main.content { padding-bottom: 2.5rem; }
 
 // Home: hero ------------------------------------------------------------
-.cg-home #title-block-header {
-  display: none;
+.cg-home main.content { padding-bottom: 0; }
+
+.cg-hero-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding-top: clamp(36px, 5.5vw, 64px);
+  padding-bottom: clamp(36px, 5.5vw, 64px);
 }
 
-.cg-hero {
-  padding: clamp(2.5rem, 9vw, 6rem) 0 clamp(2rem, 6vw, 3.5rem);
-  border-bottom: 1px solid $cg-rule;
-
-  h1.cg-hero-title {
-    font-size: clamp(2.4rem, 7vw, 4.1rem);
+.cg-hero-text {
+  h1 {
+    font-size: clamp(2.3rem, 4.6vw, 3.4rem);
     line-height: 1.08;
-    letter-spacing: -0.025em;
-    margin: 0 0 1.25rem;
-    max-width: 13ch;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.1rem;
+    max-width: 14ch;
   }
 
-  .cg-lede {
-    display: block;
-    font-size: clamp(1.1rem, 2.4vw, 1.3rem);
-    line-height: 1.5;
+  .cg-hl {
+    // A flat highlighter band beneath the word (hard stops, not a gradient blend)
+    background: linear-gradient(transparent 62%, $cg-yellow 62%, $cg-yellow 92%, transparent 92%);
+    padding: 0 0.04em;
+  }
+
+  .cg-lede p {
+    font-size: 1.15rem;
+    line-height: 1.55;
     color: $cg-muted;
     max-width: 34rem;
-    margin-bottom: 2rem;
+    margin: 0 0 1.75rem;
   }
 }
 
-.cg-cta p {
+.cg-buttons p {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 2rem;
+  gap: 0.75rem;
   margin: 0;
+}
 
-  a {
-    font-weight: 500;
-    text-decoration: none;
-    border-bottom: 2px solid $cg-yellow;
-    padding-bottom: 0.1rem;
-    transition: border-color 0.15s ease, color 0.15s ease;
+.cg-btn {
+  display: inline-block;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1.5px solid $cg-teal;
+  color: $cg-teal;
 
-    &::after {
-      content: " →";
-    }
+  &:hover, &:focus-visible {
+    background: $cg-teal-deep;
+    border-color: $cg-teal-deep;
+    color: #fff;
+  }
 
-    &:hover, &:focus-visible {
-      color: $cg-teal-dark;
-      border-bottom-color: $cg-teal;
-    }
+  &.cg-btn-primary { background: $cg-teal; color: #fff; }
+}
+
+.cg-hero-art {
+  text-align: center;
+
+  p { margin: 0; }
+  img { width: 100%; max-width: 440px; height: auto; display: block; margin: 0 auto; }
+
+  .cg-caption {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: $cg-muted;
   }
 }
 
-// Home: sections ----------------------------------------------------------
-.cg-section {
-  padding-bottom: 0.5rem;
+// Home: what we do ------------------------------------------------------
+// Quarto sets `#quarto-content > * { padding-top: 14px }`; the home sections
+// below are direct children of #quarto-content, so they need ID specificity.
+#quarto-content > .cg-hero { padding-top: 0; }
 
-  > h2:first-child { margin-top: 3.25rem; }
+#quarto-content > .cg-band {
+  background: $cg-paper-2;
+  border-top: 1px solid $cg-rule;
+  border-bottom: 1px solid $cg-rule;
+  padding: clamp(28px, 4vw, 40px) 0;
 }
 
 .cg-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 4vw, 48px);
   margin-top: 1.25rem;
-  row-gap: 1.25rem;
-
-  h3 {
-    margin-top: 0;
-    font-size: 1.15rem;
-  }
-
-  p {
-    color: $cg-muted;
-    margin-bottom: 0;
-  }
 }
 
-.cg-more {
-  font-size: 0.95rem;
+.cg-pillar {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  column-gap: 1rem;
+  align-items: start;
 
-  &::after { content: " →"; }
+  p:first-child { grid-row: span 2; margin: 0; }
+  .cg-icon { width: 44px; height: 44px; display: block; }
+
+  h3 { font-size: 1.15rem; margin: 0.1rem 0 0.3rem; }
+  p  { margin: 0; color: $cg-muted; font-size: 0.97rem; }
 }
 
-// Definition-list principles (About, Mentorship) ------------------------
-.cg-principles dl {
-  margin: 1.25rem 0 0;
+// Home: featured --------------------------------------------------------
+#quarto-content > .cg-section { padding: clamp(32px, 4.5vw, 48px) 0 clamp(40px, 5.5vw, 64px); }
 
-  dt {
-    font-family: $cg-serif;
-    font-size: 1.1rem;
-    font-weight: 600;
-    padding-top: 1rem;
-    border-top: 1px solid $cg-rule;
-  }
-
-  dd {
-    color: $cg-muted;
-    margin: 0.25rem 0 1rem;
-
-    p { margin: 0; }
-  }
-}
-
-.cg-wordmark {
-  display: block;
-  width: min(300px, 75%);
-  height: auto;
-  margin: 0 0 2rem;
-}
-
-// Shared small elements --------------------------------------------------
-.cg-meta {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: $cg-muted;
-  margin-bottom: 0.4rem;
-}
-
-.cg-note {
-  font-size: 0.875rem;
-  font-style: italic;
-  color: $cg-muted;
-}
-
-.cg-placeholder {
-  font-style: italic;
-  color: $cg-muted;
-}
-
-.cg-links {
-  list-style: none;
-  padding: 0;
-  margin: 0.75rem 0 0;
+.cg-section-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.5rem;
-  font-size: 0.95rem;
-
-  a::after { content: " ↗"; font-size: 0.85em; }
-}
-
-.cg-soon {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: $cg-ink;
-  border-bottom: 2px solid $cg-yellow;
-  padding-bottom: 0.15rem;
-  margin-bottom: 1.25rem;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
 
   p { margin: 0; }
 }
 
-// Projects -------------------------------------------------------------
-.cg-projects {
-  margin-top: 1.5rem;
+.cg-more {
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  &::after { content: " →"; }
+  &:hover { text-decoration: underline; }
 }
 
-.cg-project {
+// Project cards (home + projects page) ------------------------------------
+.cg-project-list {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  padding: 1.75rem 0;
-  border-top: 1px solid $cg-rule;
+  gap: 1.25rem;
+  margin: 0;
+}
 
-  &:last-child { border-bottom: 1px solid $cg-rule; }
+.cg-card {
+  display: grid;
+  grid-template-columns: 168px 1fr;
+  gap: clamp(18px, 3vw, 32px);
+  align-items: start;
+  background: $cg-card;
+  border: 1px solid $cg-rule;
+  padding: clamp(16px, 2.4vw, 24px);
 
-  @media (min-width: 768px) {
-    &:has(.cg-project-thumb) {
-      grid-template-columns: 1fr 200px;
-    }
+  &.cg-card--no-thumb { grid-template-columns: 1fr; }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
   }
 }
 
-.cg-project-title {
-  font-size: 1.35rem;
-  line-height: 1.3;
-  margin: 0 0 0.35rem;
+.cg-card-thumb {
+  position: relative;
+  background: $cg-paper-2;
+  border: 1px solid $cg-rule;
+  padding: 10px;
+
+  img { width: 100%; height: auto; display: block; aspect-ratio: 1 / 1; object-fit: contain; }
+
+  @media (max-width: 575.98px) { max-width: 200px; }
 }
 
-.cg-project-desc {
-  margin: 0.75rem 0 1rem;
+.cg-card-thumb-label {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  color: $cg-muted;
+  background: rgba($cg-paper, 0.92);
+  padding: 1px 6px;
 }
 
-.cg-contributors {
+.cg-card-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.4rem);
+  line-height: 1.25;
+  margin: 0 0 0.45rem;
+}
+
+.cg-card-desc { margin: 0 0 0.65rem; }
+
+.cg-card-people {
+  margin: 0 0 0.75rem;
+  font-size: 0.93rem;
+  .cg-person-name { font-weight: 600; }
+  .cg-role, .cg-sep { color: $cg-muted; }
+}
+
+.cg-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 2.5rem;
-  margin: 0 0 0.75rem;
-
-  dt {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: $cg-muted;
-  }
-
-  dd { margin: 0; }
-}
-
-.cg-areas {
+  gap: 0.4rem;
   list-style: none;
   padding: 0;
-  margin: 0;
-  font-size: 0.9rem;
-  color: $cg-muted;
+  margin: 0 0 0.25rem;
 
   li {
-    display: inline;
-
-    &:not(:last-child)::after { content: " · "; }
+    font-size: 0.78rem;
+    color: $cg-muted;
+    border: 1px solid $cg-rule;
+    background: $cg-paper;
+    padding: 0.1rem 0.55rem;
   }
 }
 
-.cg-project-thumb img {
-  width: 100%;
-  height: auto;
-  border: 1px solid $cg-rule;
+.cg-icon-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    font-weight: 500;
+    &:hover { text-decoration: underline; }
+  }
+
+  .bi { font-size: 0.95em; }
+}
+
+// ORCID: typographic "iD" mark (no third-party logo files)
+.cg-orcid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 50%;
+  background: $cg-teal;
+  color: #fff;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 // People ---------------------------------------------------------------
-.cg-people {
-  margin-top: 1.5rem;
+.cg-people-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid $cg-rule;
 }
 
 .cg-person {
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-  padding: 1.5rem 0;
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 0 1.1rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid $cg-rule;
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 48px 1fr;
+    .cg-person-links { grid-column: 2; margin-top: 0.4rem; }
+  }
+}
+
+.cg-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+
+  @media (max-width: 575.98px) { width: 48px; height: 48px; }
+}
+
+.cg-avatar--initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $cg-paper-2;
+  border: 1px solid $cg-rule;
+  color: $cg-teal;
+  font-family: $cg-serif;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: 0.02em;
+}
+
+.cg-person-title { font-size: 1.15rem; margin: 0; }
+.cg-person-credential { margin: 0.1rem 0 0; color: $cg-muted; font-size: 0.93rem; }
+.cg-person-links { margin: 0; }
+
+// About: principles -------------------------------------------------------
+.cg-principles dl {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: 0;
+  margin: 1rem 0 0;
   border-top: 1px solid $cg-rule;
 
-  &:last-child { border-bottom: 1px solid $cg-rule; }
+  dt, dd {
+    padding: 0.7rem 0;
+    margin: 0;
+    border-bottom: 1px solid $cg-rule;
+  }
+
+  dt { font-family: $cg-serif; font-weight: 600; font-size: 1.05rem; }
+  dd { color: $cg-muted; p { margin: 0; } }
+
+  @media (max-width: 575.98px) {
+    grid-template-columns: 1fr;
+    dt { border-bottom: none; padding-bottom: 0; }
+    dd { padding-top: 0.15rem; }
+  }
 }
 
-.cg-person-photo {
-  width: 96px;
-  height: 96px;
-  object-fit: cover;
-  border-radius: 50%;
-  flex-shrink: 0;
+// Future content: figures, equations, code, tables ------------------------
+// Styled now so technical articles need no redesign later.
+.quarto-figure, figure {
+  margin: 1.75rem 0;
+  img { max-width: 100%; height: auto; }
 }
 
-.cg-person-name {
-  margin: 0;
-  font-size: 1.25rem;
-}
-
-.cg-person-role {
-  margin: 0.15rem 0 0;
+figcaption, .figure-caption {
+  font-size: 0.88rem;
   color: $cg-muted;
+  margin-top: 0.5rem;
 }
 
-.cg-person-bio {
-  margin: 0.75rem 0 0;
+.math.display { display: block; overflow-x: auto; margin: 1.25rem 0; }
+
+pre, div.sourceCode {
+  background: $cg-paper-2;
+  border: 1px solid $cg-rule;
+  border-radius: 0;
 }
+
+table { font-size: 0.93rem; }
 
 // Motion ---------------------------------------------------------------
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+}
+
+// Responsive (home) -----------------------------------------------------
+@media (max-width: 767.98px) {
+  .cg-hero-grid { grid-template-columns: 1fr; }
+  .cg-hero-art img { max-width: 340px; }
+  .cg-pillars { grid-template-columns: 1fr; gap: 1.25rem; }
 }

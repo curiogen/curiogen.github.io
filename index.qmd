@@ -1,9 +1,10 @@
 ---
 pagetitle: "CurioGen — Research begins with curiosity"
-description: "An independent initiative for scientific exploration, interdisciplinary research and mentorship."
+description: "CurioGen is an independent initiative for scientific exploration, interdisciplinary research and mentorship."
+page-layout: custom
 body-classes: cg-home
 listing:
-  - id: featured-project
+  - id: featured-projects
     contents: data/projects.yml
     template: _templates/projects.ejs
     include:
@@ -12,35 +13,54 @@ listing:
 ---
 
 ::: {.cg-hero}
+::: {.cg-wrap .cg-hero-grid}
 
-# Research begins with curiosity. {.cg-hero-title .unnumbered .unlisted}
+::: {.cg-hero-text}
+# Research begins with [curiosity.]{.cg-hl} {.unnumbered .unlisted}
 
-[An independent initiative for scientific exploration, interdisciplinary research and mentorship.]{.cg-lede}
+::: {.cg-lede}
+CurioGen is an independent initiative for scientific exploration, interdisciplinary research and mentorship.
+:::
 
-::: {.cg-cta}
-[Explore research projects](projects/index.qmd)
-[Learn about mentorship](mentorship.qmd)
+::: {.cg-buttons}
+[Explore research](projects/index.qmd){.cg-btn .cg-btn-primary}
+[About CurioGen](about.qmd){.cg-btn}
+:::
+:::
+
+::: {.cg-hero-art}
+![](assets/illustrations/phyllotaxis.svg){fig-alt="Illustration: a golden-angle phyllotaxis spiral, the arrangement of seeds in a sunflower head, with one spiral arm highlighted in yellow."}
+
+[Phyllotaxis: the golden-angle spiral of a sunflower head.]{.cg-caption}
 :::
 
 :::
+:::
 
-::: {.cg-section}
+::: {.cg-band}
+::: {.cg-wrap}
 
-## What we do
+## What we do {.cg-label}
 
-::: {.grid .cg-pillars}
+::: {.cg-pillars}
 
-::: {.g-col-12 .g-col-md-4}
+::: {.cg-pillar}
+![](assets/icons/research.svg){.cg-icon fig-alt=""}
+
 ### Research
-Exploring computational and scientific questions.
+Exploring scientific and computational questions across disciplines.
 :::
 
-::: {.g-col-12 .g-col-md-4}
+::: {.cg-pillar}
+![](assets/icons/mentorship.svg){.cg-icon fig-alt=""}
+
 ### Mentorship
-Helping curious minds become independent researchers.
+Helping curious minds develop independent research and critical thinking skills.
 :::
 
-::: {.g-col-12 .g-col-md-4}
+::: {.cg-pillar}
+![](assets/icons/open-knowledge.svg){.cg-icon fig-alt=""}
+
 ### Open knowledge
 Sharing ideas, methods and reproducible research.
 :::
@@ -48,28 +68,19 @@ Sharing ideas, methods and reproducible research.
 :::
 
 :::
+:::
 
 ::: {.cg-section}
+::: {.cg-wrap}
 
-## Featured research project
-
-Aaryan Singh is exploring questions in network geometry, mentored by Arvind Iyer. The project title and description below are provisional.
-
-::: {#featured-project}
-:::
+::: {.cg-section-head}
+## Featured research {.cg-label}
 
 [All projects](projects/index.qmd){.cg-more}
-
 :::
 
-::: {.cg-section}
+::: {#featured-projects}
+:::
 
-## What's next
-
-CurioGen is at an early stage. Over time, we plan to add:
-
-- **Research notes** — short write-ups of ideas, methods and work in progress.
-- **Learning resources** — reading lists, tutorials and tools we find useful.
-- **New research projects** — each developed openly in its own repository.
-
+:::
 :::

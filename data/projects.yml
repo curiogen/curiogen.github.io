@@ -1,44 +1,47 @@
 # CurioGen project registry
 # ---------------------------------------------------------------------------
-# One entry per project. Each project lives in its OWN repository; this file
-# only describes it and links out. Never copy project code, data or
-# manuscripts into this website repository.
+# One entry per project, in display order. Every project lives in its OWN
+# repository; this file only summarises it and links out. Never copy project
+# code, data, figures or manuscripts into this website repository.
 #
-# Fields (all optional except title and description):
-#   title            Project title.
-#   provisional      true while the title/description are not yet final.
-#   status           Short status label, e.g. "Exploratory · in progress".
-#   featured         true to show the project on the home page.
-#   description      One or two plain sentences. No unverified claims.
-#   areas            List of research areas.
-#   contributors     List of {name, role}.
-#   image            Optional thumbnail, e.g. "/assets/img/projects/name.png"
-#                    (root-relative path; file stored in assets/img/projects/).
-#   image-alt        Alt text for the thumbnail (required if image is set).
-#   website / github / manuscript
-#                    External URLs. Leave empty until they exist; empty
-#                    links are not shown.
+# Rendered by _templates/projects.ejs on the home page (featured: true) and
+# on projects/index.qmd (all entries). Empty or missing fields are not shown.
+#
+#   title               Project title.                                (required)
+#   description         One or two plain sentences. No unverified claims. (required)
+#   featured            true to show the project on the home page.
+#   image               Thumbnail path, root-relative, e.g.
+#                       "/assets/img/projects/<name>.png" (file stored there).
+#   image-alt           Alt text for the thumbnail (required if image is set).
+#   image-illustrative  true if the thumbnail is illustrative artwork rather
+#                       than a figure from the project; shows a small
+#                       "Illustration" label so it is not mistaken for a result.
+#   contributors        List of {name, role}; role is optional (e.g. "mentor").
+#   topics              List of research topics, shown as small tags.
+#   website             Project website URL.
+#   github              Project repository URL.
+#   manuscript          Manuscript or preprint URL.
 # ---------------------------------------------------------------------------
 
+# Title and description are provisional: replace with the final wording when
+# supplied. Website, manuscript and DOI links are added once finalised.
 - title: "Network geometry and hyperbolic random graphs"
-  provisional: true
-  status: "Exploratory · in progress"
   featured: true
   description: >-
     Exploratory research on network geometry, hyperbolic random graphs and
     ensemble-level structural properties.
-  areas:
+  image: "/assets/img/projects/network-geometry.svg"
+  image-alt: "Illustration of a hyperbolic random graph: nodes in a disk joined by curved edges, with a few highly connected hubs near the centre."
+  image-illustrative: true
+  contributors:
+    # Public listing approved by Aaryan Singh (confirmed 2026-12-16).
+    - name: Aaryan Singh
+    - name: Arvind Iyer
+      role: mentor
+  topics:
     - Network science
     - Random graphs
     - Network geometry
-  contributors:
-    # PENDING APPROVAL: confirm Aaryan Singh's name and role before publishing.
-    - name: Aaryan Singh
-      role: Researcher
-    - name: Arvind Iyer
-      role: Research mentor
-  image: ""
-  image-alt: ""
-  website: ""      # PLACEHOLDER: project website, when available
-  github: ""       # PLACEHOLDER: project repository, when available
-  manuscript: ""   # PLACEHOLDER: manuscript or preprint, when available
+  website: ""
+  github: "https://github.com/curiogen/Signatures-Induced-by-Network-Geometry"
+  manuscript: ""

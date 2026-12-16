@@ -1,24 +1,29 @@
 ```{=html}
-<div class="cg-people list">
+<ul class="cg-people-list list">
 <% for (const item of items) {
-     const links = [['Website', item.website], ['GitHub', item.github]].filter(l => l[1]);
+     const initials = (item.title || '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+     const links = [
+       ['Website', item.website, '<i class="bi bi-globe2" aria-hidden="true"></i>'],
+       ['GitHub', item.github, '<i class="bi bi-github" aria-hidden="true"></i>'],
+       ['ORCID', item.orcid, '<span class="cg-orcid" aria-hidden="true">iD</span>']
+     ].filter(l => l[1]);
 %>
-  <article <%= metadataAttrs(item) %> class="cg-person">
+  <li <%= metadataAttrs(item) %> class="cg-person">
     <% if (item.image) { %>
-    <img class="cg-person-photo" src="<%= item.image %>" alt="<%= item['image-alt'] || item.title %>" loading="lazy">
+    <img class="cg-avatar" src="<%= item.image %>" alt="<%= item.title %>" loading="lazy">
+    <% } else { %>
+    <span class="cg-avatar cg-avatar--initials" aria-hidden="true"><%= initials %></span>
     <% } %>
     <div class="cg-person-body">
-      <% if (item.group) { %><p class="cg-meta"><%= item.group %></p><% } %>
-      <h3 class="cg-person-name"><%= item.title %></h3>
-      <p class="cg-person-role"><%= item.role %></p>
-      <% if (item.bio) { %><p class="cg-person-bio"><%= item.bio %></p><% } %>
-      <% if (links.length) { %>
-      <ul class="cg-links">
-        <% for (const l of links) { %><li><a href="<%= l[1] %>"><%= l[0] %></a></li><% } %>
-      </ul>
-      <% } %>
+      <h3 class="cg-person-title"><%= item.title %></h3>
+      <% if (item.credential) { %><p class="cg-person-credential"><%= item.credential %></p><% } %>
     </div>
-  </article>
+    <% if (links.length) { %>
+    <ul class="cg-icon-links cg-person-links">
+      <% for (const l of links) { %><li><a href="<%= l[1] %>"><%= l[2] %><%= l[0] %></a></li><% } %>
+    </ul>
+    <% } %>
+  </li>
 <% } %>
-</div>
+</ul>
 ```

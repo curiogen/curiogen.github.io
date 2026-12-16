@@ -3,12 +3,12 @@ project:
   output-dir: _site
   render:
     - "*.qmd"
-    - "!README.md"
-    - "!AGENTS.md"
-  # Images referenced only from listing data (project thumbnails, people
-  # photos) are not discovered automatically, so copy them explicitly.
+  # Images referenced only from listing data or raw HTML are not discovered
+  # automatically, so copy them explicitly.
   resources:
     - "assets/img/"
+    - "assets/icons/"
+    - "assets/illustrations/"
 
 website:
   title: "CurioGen"
@@ -22,7 +22,7 @@ website:
 
   navbar:
     logo: assets/brand/curiogen-mark.svg
-    logo-alt: "CurioGen mark: a double helix rising into a light bulb"
+    logo-alt: "CurioGen logo: a double helix rising into a light bulb"
     title: "CurioGen"
     collapse-below: md
     right:
@@ -32,32 +32,28 @@ website:
         href: projects/index.qmd
       - text: People
         href: people.qmd
-      - text: Mentorship
-        href: mentorship.qmd
       - icon: github
+        text: GitHub
         href: "https://github.com/curiogen"
-        aria-label: "CurioGen on GitHub"
 
   page-footer:
     left: |
-      © 2026 CurioGen · Research begins with curiosity.
+      [![](/assets/brand/curiogen-mark.svg){.cg-footer-mark fig-alt=""} CurioGen](/index.qmd){.cg-footer-brand}
     center:
+      - text: Home
+        href: index.qmd
       - text: About
         href: about.qmd
       - text: Projects
         href: projects/index.qmd
-      - text: Mentorship
-        href: mentorship.qmd
-      - text: Research Notes
-        href: notes/index.qmd
-      - text: Resources
-        href: resources.qmd
-    right:
-      - text: Contact
-        href: mentorship.qmd#contact
+      - text: People
+        href: people.qmd
       - icon: github
+        text: GitHub
         href: "https://github.com/curiogen"
-        aria-label: "CurioGen on GitHub"
+      # Add a Contact link here once a public contact address is confirmed.
+    right: |
+      © 2026 CurioGen
 
 format:
   html:
@@ -68,7 +64,10 @@ format:
     link-external-icon: false
     link-external-newwindow: false
     smooth-scroll: false
-    html-math-method: plain   # no maths on the site: avoids loading MathJax from a CDN
+    # No page uses maths yet, so no maths library is loaded. A page that needs
+    # equations sets `html-math-method: mathjax` (or katex) in its front matter.
+    html-math-method: plain
+    fig-cap-location: bottom
     grid:
-      body-width: 760px
+      body-width: 800px
     lang: en-GB

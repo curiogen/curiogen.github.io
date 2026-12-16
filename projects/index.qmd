@@ -8,7 +8,7 @@ listing:
     sort: false
 ---
 
-Each CurioGen project is developed in its own repository, with its own code, documentation and, where relevant, manuscript and website. This page gives a short description of each and links to where the work lives.
+Each project is developed in its own repository. Follow the links to its code, website and manuscript.
 
 ::: {#project-list}
 :::

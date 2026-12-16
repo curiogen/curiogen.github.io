@@ -5,90 +5,114 @@ Read this before making changes. See `README.md` for commands and file layout.
 
 ## What this site is
 
-CurioGen is an independent research and mentorship initiative founded by Arvind Iyer.
-It is **not** a commercial organisation and **not** a formally established academic
-laboratory. Guiding principles: **Curiosity, Research, Mentorship, Openness.**
+CurioGen is an independent research and mentorship initiative. It is **not** a company,
+a formal academic laboratory or an institutionally affiliated group, and the site must
+not present it as one. Guiding principles: **Curiosity, Research, Mentorship, Openness.**
 Tagline: **Research begins with curiosity.**
 
 Its interests are interdisciplinary — mathematics, computer science, network science,
-computational geometry, biology, bioinformatics and beyond. Do not frame it as a
-computational-biology group only.
+computational geometry, computational biology and beyond. Permanent branding (hero,
+logo, colours) must not be specific to any one field or project.
+
+## Scope of v0.1
+
+Four pages only: **Home, About, Projects, People**, plus a GitHub link in the navbar.
+Do not add pages, sections or navigation for things that do not exist yet (research
+notes, resources, news, "coming soon" notices). Add a section only when there is
+substantive content for it.
+
+The home page has exactly three sections — hero, what we do, featured research — and a
+compact footer.
 
 ## Architecture rules
 
-1. **One project, one repository.** Every research project, paper or software package
-   has its own GitHub repository (and optionally its own Quarto website). This repository
-   only describes projects and links to them.
+1. **One project, one repository.** Every project, paper or software package has its own
+   GitHub repository (and optionally its own website). This repository only summarises
+   projects and links to them.
 2. **Never add** project code, datasets, notebooks, figures, manuscript sources or
-   per-project directories to this repository.
+   per-project directories here. A single thumbnail per project is the exception.
 3. **Content lives in data, presentation in templates.**
-   - Projects: `data/projects.yml` → `_templates/projects.ejs`
+   - Projects: `data/projects.yml` → `_templates/projects.ejs` (home + Projects page)
    - People: `data/people.yml` → `_templates/people.ejs`
-   - Adding an entry must never require changes to templates, SCSS or page layout.
-4. **Shared values** (contact email, GitHub org URL) live in `_variables.yml` and are
-   used with `{{< var ... >}}`. Navbar and footer live in `_quarto.yml`.
-5. **Native Quarto first.** Use Quarto features (listings, divs, grid classes, variables)
-   before writing custom code. Avoid JavaScript, external fonts, CDNs and new
-   dependencies. Site search is deliberately disabled.
+   - Adding an entry must never require changes to templates, SCSS or layout.
+   - Optional fields that are empty must not render anything.
+4. **Configuration is central.** Navbar and footer: `_quarto.yml`. Shared values:
+   `_variables.yml`. Theme: `assets/scss/curiogen.scss`.
+5. **Native Quarto first.** Prefer Quarto features (listings, divs, variables) over custom
+   code. No custom JavaScript, web fonts, CDNs or new dependencies. Search is disabled.
 6. **Source and output are separate.** `_site/` and `.quarto/` are build output and are
-   git-ignored. Do not commit them. Deployment happens in GitHub Actions.
+   git-ignored. Deployment happens in GitHub Actions.
+
+### Template notes
+
+- Quarto listing templates use lodash syntax: `<%= x %>` outputs **raw** HTML and
+  `<%- x %>` **escapes**. Data values are interpolated with `<%= %>`, so keep YAML values
+  as plain text (no HTML).
+- Quarto copies a heading's class onto its wrapping `<section>`; style `h2.class`, not
+  `.class`, for heading-specific rules.
+- On the home page (`page-layout: custom`) sections are direct children of
+  `#quarto-content`, which Quarto pads; home section rules use `#quarto-content > ...`.
 
 ## Content principles
 
-- **Accuracy over impression.** Never invent research findings, publications, funding,
+- **Accuracy over impression.** Never invent findings, publications, funding,
   partnerships, biographies, affiliations, photographs, metrics or testimonials.
-- **Do not inflate.** Describe CurioGen as small and early-stage. Avoid marketing language
-  ("world-class", "cutting-edge", "leading").
-- **Unknown information → visible placeholder,** not an invented value. Mark placeholders
-  in YAML with a `# PLACEHOLDER` comment and use the `.cg-placeholder` class in pages.
+- **No public-facing development notes.** No "provisional", "coming soon",
+  "to be confirmed" or "links will be added" text on the site. Track such things in YAML
+  comments (`# PENDING APPROVAL`, provisional notes) instead.
+- **Illustrations are not results.** Generated artwork must be described as an
+  illustration; project thumbnails that are artwork set `image-illustrative: true`.
 - **People's details require their approval.** Entries marked `# PENDING APPROVAL`
-  must be confirmed before the site is published.
-- **Mentorship stays open.** Do not introduce rigid eligibility criteria, formal
-  applications, recruitment programmes or promises of research opportunities unless
-  explicitly decided by the founder.
-- British spelling (organisation, programme, colour) and plain, short sentences.
+  must be confirmed before the site is published. Do not show institutional
+  affiliations. Use initials until an approved photograph exists.
+- **Mentorship stays open and informal.** No eligibility criteria, applications,
+  programmes or promises of opportunities.
+- **Contact details are never invented.** Add a contact address only once confirmed
+  (`_variables.yml`, `about.qmd#contact`, footer in `_quarto.yml`).
+- Plain, concise, natural writing; British spelling. No marketing language.
 
-## Design principles
+## Design principles (Design A — Editorial)
 
-Minimal, editorial, academic. Typography carries the design.
+Minimalist but deliberately designed; academic editorial rather than a plain document.
 
-- **Typography:** system font stacks only — a serif (Charter / Cambria / Georgia) for
-  headings, the system sans-serif for body text. No web fonts.
-- **Palette** (defined at the top of `assets/scss/curiogen.scss`):
-  - Ink `#212121`, muted `#5c6166`, hairlines `#e7e5e0`, white background.
-  - Accent teal `#007a65` for links and active states (5.3:1 contrast on white).
-  - Brand yellow `#ffd33c` and brand teal `#00b796` from the logo are **decorative only**
-    (short rules, underlines). Never use them for text: they fail contrast on white.
-- **Structure:** hairline rules and whitespace instead of cards, shadows or rounded boxes.
-- **Avoid:** gradients, large hero images, stock photos, decorative animation, icon
-  clutter, startup/corporate styling, text that adds no information.
-- **Motion:** colour/underline transitions of ≤ 0.15 s only; respect
-  `prefers-reduced-motion` (already handled globally).
-- **Accessibility:** keep WCAG AA contrast (≥ 4.5:1 for text), meaningful `alt` text for
-  every image, visible focus outlines, and semantic headings (one `h1` per page).
-- **Responsive:** check every change at ~390 px and ~1280 px widths.
+- **Background:** warm off-white `#fbfaf6`; subtle band `#f3f1ea`; cards white with a
+  1 px `#e2ded3` border, no shadows, no rounded corners.
+- **Typography:** system font stacks only — serif (Charter / Cambria / Georgia) for
+  headings, system sans-serif for body. Section labels are small uppercase teal kickers.
+- **Colour:** ink `#18211f`, muted `#56605d`; teal `#007a65` for links and buttons
+  (5.1:1 on the background). Brand yellow `#ffd33c` and brand teal `#00b796` are
+  **decorative only** (highlight under "curiosity.", title rules, illustration accents).
+- **Layout:** content measure 1160 px on the home page, 800 px reading width elsewhere;
+  navbar and footer align to the same measure. Compact, consistent spacing.
+- **Footer:** dark (`#18211f`), single compact row: brand, page links, GitHub, copyright.
+- **Avoid:** gradients (the flat highlighter band is the one hard-stop exception),
+  heavy shadows, decorative numbering, oversized type, excessive whitespace, repeated
+  illustrations, animations beyond ≤ 0.15 s colour transitions, corporate language.
+- **Accessibility:** WCAG AA contrast, meaningful `alt` text (empty `alt` only for purely
+  decorative images), visible focus outlines, one `h1` per page, reduced-motion respected.
+- **Responsive:** check every change at ~390 px and ~1440 px. Below 768 px the navbar
+  collapses to a hamburger menu, and grids become single columns.
 
 ## Brand assets
 
-- `assets/brand/curiogen-mark.svg` — helix-and-bulb mark (navbar, favicon).
-- `assets/brand/curiogen-wordmark.svg` — full horizontal logo (About page).
+- `assets/brand/curiogen-mark.svg` — helix-and-bulb mark (navbar, footer, favicon).
+- `assets/brand/curiogen-wordmark.svg` — full horizontal logo (not currently used).
 
-Both are cropped copies derived from `curiogen_lab_logo_v1.svg` in the founder's assets
-folder (outside this repository; do not modify it). Other logo files in that folder are
-**not** used: the PNG/JPG/PDF versions misspell the name ("CUIROGEN", "CUIROLAB"), and the
-v2 SVG includes the word "LAB", which does not reflect CurioGen's current status.
+Both are cropped from `curiogen_lab_logo_v1.svg` in the founder's assets folder (outside
+this repository — never modify it). Other files in that folder are not used: the
+PNG/JPG/PDF logos misspell the name ("CUIROGEN", "CUIROLAB") and the v2 SVG includes
+"LAB", which does not reflect CurioGen's status.
 
 ## Maintenance checklist
 
-Before committing:
-
 1. `quarto render` completes with no warnings.
-2. `quarto preview` — check every page at mobile and desktop widths.
-3. All internal links resolve; external links are real (no invented URLs).
-4. No new placeholders were introduced without a `# PLACEHOLDER` note.
+2. `quarto preview` — check all four pages at mobile and desktop widths, including the
+   open mobile menu.
+3. Internal links resolve; external links are real and reachable.
+4. No public-facing placeholders or development notes.
 5. `git status` shows no `_site/` or `.quarto/` files.
 
 ## Version control
 
-- Work on feature branches; `main` is deployed automatically once Pages is enabled.
+- Work on feature branches; `main` deploys automatically once Pages is enabled.
 - Do not push, merge or publish without the founder's review and approval.

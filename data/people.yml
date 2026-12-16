@@ -1,29 +1,26 @@
 # CurioGen people
 # ---------------------------------------------------------------------------
-# One entry per person, in display order. Only publish what the person has
-# approved. Do not add biographies, affiliations or photographs without
-# their explicit consent.
+# One entry per person, in display order. Rendered by _templates/people.ejs.
+# Publish only what the person has approved. Do not add biographies,
+# institutional affiliations or photographs without explicit consent.
+# Empty or missing fields are not shown.
 #
-# Fields:
-#   title       Full name (Quarto listings use "title" as the item name).
-#   role        Role within CurioGen.
-#   group       "Founder", "Mentees", "Collaborators", ... (shown as a label).
-#   bio         Optional short biography, approved by the person.
-#   image       Optional photograph, e.g. "/assets/img/people/name.jpg",
-#               with image-alt.
-#   website / github
-#               Optional external URLs. Empty links are not shown.
+#   title        Full name (Quarto listings use "title" as the item name). (required)
+#   credential   Short credential, e.g. "Postdoctoral Researcher".
+#   image        Approved photograph, root-relative, e.g.
+#                "/assets/img/people/<name>.jpg". Until then, initials are shown.
+#   website      Personal website URL.
+#   github       GitHub profile URL.
+#   orcid        ORCID URL.
 # ---------------------------------------------------------------------------
 
 - title: "Arvind Iyer"
-  role: "Founder and research mentor"
-  group: "Founder"
+  credential: "Postdoctoral Researcher"
   website: "https://arvindkiyer.com/"
   github: "https://github.com/arvindiyer"
+  orcid: "https://orcid.org/0000-0002-8247-700X"
 
-# PENDING APPROVAL: confirm with Aaryan Singh before publishing.
+# Public listing approved by Aaryan Singh (confirmed 2026-12-16).
 - title: "Aaryan Singh"
-  role: "Research mentee"
-  group: "Mentees"
-  website: ""
-  github: ""
+  credential: "Bachelor's Student"
+  website: "https://theaaryansinghh.github.io/"
