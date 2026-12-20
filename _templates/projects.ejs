@@ -4,7 +4,8 @@
      const links = [
        ['Website', item.website, 'bi-globe2'],
        ['GitHub', item.github, 'bi-github'],
-       ['Manuscript', item.manuscript, 'bi-file-earmark-text']
+       ['Manuscript', item.manuscript, 'bi-file-earmark-text'],
+      ['DOI', item.doi, 'bi-link-45deg']
      ].filter(l => l[1]);
      const contributors = (item.contributors || []).filter(c => c && c.name);
      const topics = item.topics || [];
@@ -18,6 +19,7 @@
     <% } %>
     <div class="cg-card-body">
       <h3 class="cg-card-title"><%= item.title %></h3>
+      <% if (item.status) { %><p class="cg-card-status"><%= item.status %></p><% } %>
       <% if (item.description) { %><p class="cg-card-desc"><%= item.description %></p><% } %>
       <% if (contributors.length) { %>
       <p class="cg-card-people">

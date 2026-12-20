@@ -86,6 +86,8 @@ The full site is written to `_site/`.
      website: "https://..."          # optional
      github: "https://github.com/curiogen/..."         # optional
      manuscript: "https://..."       # optional (preprint or paper)
+     doi: "https://doi.org/..."      # optional
+     status: "Completed · Preprint published 1 January 2027"   # optional
    ```
 
 3. Put any thumbnail in `assets/img/projects/` — ideally a real figure from the project,

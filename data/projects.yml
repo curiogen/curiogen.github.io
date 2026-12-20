@@ -21,15 +21,20 @@
 #   website             Project website URL.
 #   github              Project repository URL.
 #   manuscript          Manuscript or preprint URL.
+#   doi                 DOI URL, e.g. "https://doi.org/10.5281/zenodo.<id>".
+#   status              Short plain-text status line, e.g.
+#                       "Published preprint · 20 December 2026".
 # ---------------------------------------------------------------------------
 
-# Title and description are provisional: replace with the final wording when
-# supplied. Website, manuscript and DOI links are added once finalised.
-- title: "Network geometry and hyperbolic random graphs"
+# Completed; preprint published 20 December 2026 (authors: Aaryan Singh and
+# Arvind Iyer).
+- title: "Beyond Local Statistics: Can Collective Network Signatures Reveal Underlying Geometry?"
   featured: true
   description: >-
-    Exploratory research on network geometry, hyperbolic random graphs and
-    ensemble-level structural properties.
+    A study of whether collective, ensemble-level signatures of a network can
+    reveal its underlying geometry beyond what local statistics capture, using
+    hyperbolic random graphs.
+  status: "Completed · Preprint published 20 December 2026"
   image: "/assets/img/projects/network-geometry.svg"
   image-alt: "Illustration of a hyperbolic random graph: nodes in a disk joined by curved edges, with a few highly connected hubs near the centre."
   image-illustrative: true
@@ -42,8 +47,7 @@
     - Network science
     - Random graphs
     - Network geometry
-  # Article website (Version 0.9, working draft). Merge this change only once both authors
-  # have agreed to public circulation of the draft and the article site is live.
   website: "https://curiogen.github.io/Beyond-Local-Statistics/"
   github: "https://github.com/curiogen/Signatures-Induced-by-Network-Geometry"
   manuscript: ""
+  doi: "https://doi.org/10.5281/zenodo.25464303"
