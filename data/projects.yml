@@ -19,6 +19,8 @@
 #   contributors        List of {name, role}; role is optional (e.g. "mentor").
 #   topics              List of research topics, shown as small tags.
 #   website             Project website URL.
+#   website-label       Link text for the website (default "Website"),
+#                       e.g. "Interactive article".
 #   github              Project repository URL.
 #   manuscript          Manuscript or preprint URL.
 #   doi                 DOI URL, e.g. "https://doi.org/10.5281/zenodo.<id>".
@@ -31,9 +33,9 @@
 - title: "Beyond Local Statistics: Can Collective Network Signatures Reveal Underlying Geometry?"
   featured: true
   description: >-
-    A study of whether collective, ensemble-level signatures of a network can
-    reveal its underlying geometry beyond what local statistics capture, using
-    hyperbolic random graphs.
+    An investigation of collective structural dependencies in geometric and
+    randomized network ensembles, examining what observable correlations can
+    reveal about underlying network geometry.
   status: "Completed · Preprint published 20 December 2026"
   image: "/assets/img/projects/network-geometry.svg"
   image-alt: "Illustration of a hyperbolic random graph: nodes in a disk joined by curved edges, with a few highly connected hubs near the centre."
@@ -48,6 +50,7 @@
     - Random graphs
     - Network geometry
   website: "https://curiogen.github.io/Beyond-Local-Statistics/"
+  website-label: "Interactive article"
   github: "https://github.com/curiogen/Signatures-Induced-by-Network-Geometry"
   manuscript: ""
   doi: "https://doi.org/10.5281/zenodo.25464303"

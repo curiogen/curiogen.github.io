@@ -84,6 +84,7 @@ The full site is written to `_site/`.
          role: mentor                # optional
      topics: [Network science, Geometry]
      website: "https://..."          # optional
+     website-label: "Interactive article"   # optional link text (default "Website")
      github: "https://github.com/curiogen/..."         # optional
      manuscript: "https://..."       # optional (preprint or paper)
      doi: "https://doi.org/..."      # optional
